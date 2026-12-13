@@ -47,7 +47,28 @@ pre-commit install -t pre-commit -t commit-msg
 
 ## CI
 
-`.github/workflows/ci.yml` runs format, lint, and release build checks on `windows-latest` for pushes and pull requests to `main`.
+`.github/workflows/ci.yml` runs on pushes and pull requests to `main`, and every Monday at 06:00 UTC.
+
+| Job | Runner | Steps | Runs on schedule |
+|-----|--------|-------|------------------|
+| Format & Lint | `windows-latest` | fmt, clippy, release build | No |
+| Dependency audit | `ubuntu-latest` | `cargo deny check` | Yes |
+
+`deny.toml` configures `cargo deny`:
+
+- Graph: only Windows targets (`x86_64-pc-windows-msvc`, `x86_64-pc-windows-gnu`).
+- Advisories: RustSec vulnerabilities, unmaintained and yanked crates fail the job.
+- Licenses: MIT, Apache-2.0, Unicode-3.0, Unlicense.
+- Sources: crates.io only. Wildcard versions are not allowed.
+
+## Dependency Updates
+
+`.github/dependabot.yml` opens monthly update pull requests:
+
+- `cargo`: minor and patch updates in one group. Releases younger than 7 days are skipped.
+- `github-actions`: action versions in the workflows.
+
+Enable Dependabot alerts and security updates in the repository settings.
 
 ## Release
 

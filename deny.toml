@@ -1,0 +1,24 @@
+# cargo-deny configuration. CI runs `cargo deny check`.
+
+[graph]
+# gosleep builds only for Windows. Other targets would add crates that never ship.
+targets = ["x86_64-pc-windows-msvc", "x86_64-pc-windows-gnu"]
+
+[advisories]
+yanked = "deny"
+ignore = []
+
+[licenses]
+allow = ["MIT", "Apache-2.0", "Unicode-3.0", "Unlicense"]
+confidence-threshold = 0.8
+
+[licenses.private]
+ignore = true
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"

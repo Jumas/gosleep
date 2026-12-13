@@ -39,9 +39,10 @@
 - **depends_on**: architecture.md, build-release.md
 
 ### [build-release.md](build-release.md)
-- **purpose**: Build on Windows and Linux, resources, checks, CI, releases.
+- **purpose**: Build on Windows and Linux, resources, checks, CI, audits, releases.
 - **concerns**: build, cross build, mingw, winres, icon, manifest, DPI,
-  version resource, clippy, rustfmt, pre-commit, CI, GitHub Actions, release, tag
+  version resource, clippy, rustfmt, pre-commit, CI, GitHub Actions, release, tag,
+  cargo-deny, deny.toml, advisories, licenses, Dependabot
 - **depends_on**: none
 
 ---
