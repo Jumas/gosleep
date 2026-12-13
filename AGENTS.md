@@ -2,7 +2,7 @@
 
 ## Core Architecture
 - **Rust Utility**: gosleep is a background Windows tray utility in Rust. It locks the screen on a command from a LAN web interface.
-- **Dependency Management**: Uses standard `cargo` for dependencies and builds. `Cargo.toml` is the source of truth. Win32 bindings come from `windows-sys` (v0.59).
+- **Dependency Management**: Uses standard `cargo` for dependencies and builds. `Cargo.toml` is the source of truth. Win32 bindings come from `windows-sys` (v0.101).
 - **Windows Only**: No cross-platform abstraction. `src/main.rs` stops the build on other targets with `compile_error!`.
 - **Entry Point**: `src/main.rs` holds the single-instance check, startup order, and the `GetMessageW` loop.
 - **Thread Model**: All windows and hooks live on the main (UI) thread. The web server runs on its own thread.
