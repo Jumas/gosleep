@@ -40,6 +40,7 @@
              white-space: pre-wrap; overflow-wrap: anywhere; }
   .colors { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .colors label { display: grid; gap: 4px; color: var(--muted); font-size: 14px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   input[type=color] { height: 44px; padding: 4px; cursor: pointer; }
   .error { color: var(--accent); font-size: 14px; min-height: 1em; }
   details summary { color: var(--muted); cursor: pointer; }
@@ -52,6 +53,7 @@
 
   <section id="login" hidden>
     <h2>Access token</h2>
+    <label for="token" class="sr-only">Access token</label>
     <input id="token" type="password" autocomplete="off" placeholder="Paste the token">
     <button class="primary" id="save-token">Save</button>
   </section>
@@ -74,6 +76,7 @@
       <button data-min="30">30 min</button>
     </div>
     <div class="pair">
+      <label for="minutes" class="sr-only">Timer minutes</label>
       <input id="minutes" type="number" min="1" max="600" placeholder="Minutes">
       <button id="start-custom">Start</button>
     </div>
@@ -83,6 +86,7 @@
   <section id="message-panel" hidden>
     <h2>Lock screen text</h2>
     <div class="shown">On screen now:<div class="preview" id="shown-message"></div></div>
+    <label for="message" class="sr-only">Lock screen text</label>
     <textarea id="message" rows="2" maxlength="200" placeholder="For example: Go brush your teeth"></textarea>
     <div class="pair">
       <button class="primary" id="set-message">Show</button>
@@ -192,7 +196,7 @@
     b.onclick = () => act("POST", "/api/timer?minutes=" + b.dataset.min);
   }
   $("start-custom").onclick = () => {
-    const m = parseInt($("minutes").value, 10);
+    const m = Number.parseInt($("minutes").value, 10);
     if (m >= 1 && m <= 600) act("POST", "/api/timer?minutes=" + m);
     else $("error").textContent = "Enter 1 to 600 minutes";
   };

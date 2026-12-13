@@ -80,8 +80,14 @@ Results go to the Security tab. Secret scanning and push protection are enabled 
 2. `SonarSource/sonarqube-scan-action` uploads the analysis with the report.
 
 - `sonar-project.properties` sets the organization `jumas` and the project `Jumas_gosleep`.
+- Sources: `src`, `build.rs`, and `.github`. Sonar also checks the workflow files.
 - The token is the repository secret `SONAR_TOKEN`. Without it, the scan step is skipped.
 - Automatic Analysis must stay off in the Sonar project. Otherwise the CI scan fails.
+
+## Action Pinning
+
+Third-party actions are pinned to a full commit SHA. A comment holds the version, for example `# v2.9.3`.
+Actions from `actions/*` and `github/*` use version tags. Dependabot updates both forms.
 
 ## Dependency Updates
 
