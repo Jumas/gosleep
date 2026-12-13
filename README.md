@@ -1,0 +1,91 @@
+# gosleep
+
+gosleep is a Windows tray utility that locks the screen at bedtime on a command from the local network.
+
+A parent opens the web interface from a phone or a laptop. The lock screen shows "Go to sleep" in the center of every monitor. The parent can change this text and its colors.
+
+## Features
+
+- **Lock now.** A full-screen black window covers all monitors. Keyboard and mouse input is blocked.
+- **Lock after a timer.** A countdown shows in the top-right corner. At zero the screen locks.
+- **Unlock.** Only the web interface can end the lock.
+- **Custom text.** The parent sets the lock screen text, also during a lock. Long text wraps and stays centered.
+- **Custom colors.** The parent picks the text and background colors. The default is white on black.
+- **Extra time.** A new timer during a lock unlocks the screen and starts the countdown.
+- **Persistent state.** A reboot or a killed process does not end a lock or a timer.
+
+## First Run
+
+1. Start `gosleep.exe`.
+2. Answer the autostart prompt.
+3. Copy the address and the token from the access dialog (Ctrl+C copies the text).
+4. Open the link with `#t=<token>` on your phone once. The browser keeps the token.
+5. Allow gosleep in the Windows Firewall prompt for private networks.
+
+Show the access dialog again:
+
+```powershell
+gosleep.exe --show-access
+```
+
+## Web API
+
+All `/api/*` requests need `Authorization: Bearer <token>`.
+
+| Method | Path | Action |
+| --- | --- | --- |
+| GET | `/api/status` | Returns `{"locked":bool,"remaining":seconds or null,"message":text,"text_color":"#rrggbb","background_color":"#rrggbb"}` |
+| POST | `/api/lock` | Locks now |
+| POST | `/api/unlock` | Unlocks and cancels the timer |
+| POST | `/api/timer?minutes=N` | Starts an N-minute timer (1-600) |
+| POST | `/api/cancel` | Cancels the timer |
+| POST | `/api/message` | Sets the lock screen text from the UTF-8 body (empty restores the default) |
+| POST | `/api/colors?text=RRGGBB&background=RRGGBB` | Sets the lock screen colors (`reset=1` restores the default) |
+| POST | `/api/quit` | Stops the application |
+
+## Settings
+
+The registry key `HKCU\Software\gosleep` holds the settings and the state.
+
+| Value | Type | Meaning |
+| --- | --- | --- |
+| `Token` | REG_SZ | Access token, created on first run |
+| `Port` | REG_DWORD | HTTP port, default 8765 |
+| `Locked` | REG_DWORD | 1 while the screen is locked |
+| `Deadline` | REG_QWORD | Unix time when the timer ends, 0 if none |
+| `AutostartNeverAsk` | REG_DWORD | 1 suppresses the autostart prompt |
+| `Message` | REG_SZ | Lock screen text, empty for the default |
+| `TextColor` | REG_DWORD | Lock screen text color, `0xRRGGBB` |
+| `BackgroundColor` | REG_DWORD | Lock screen background color, `0xRRGGBB` |
+
+Autostart uses the value `gosleep` in `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`.
+
+Emergency unlock on the computer itself:
+
+```powershell
+reg add HKCU\Software\gosleep /v Locked /t REG_DWORD /d 0 /f
+```
+
+Then end `gosleep.exe` in Task Manager and start it again.
+
+## Known Limits
+
+- Windows does not let an application block Ctrl+Alt+Del. From there a user can open Task Manager and end gosleep. The lock returns at the next start.
+- A game in exclusive full-screen mode can hide the countdown.
+
+## Build
+
+```powershell
+cargo build --release
+```
+
+The binary is `target\release\gosleep.exe`.
+
+Cross build from Linux (needs the `mingw-w64-gcc` package):
+
+```bash
+rustup target add x86_64-pc-windows-gnu
+cargo build --release --target x86_64-pc-windows-gnu
+```
+
+The binary is `target/x86_64-pc-windows-gnu/release/gosleep.exe`.

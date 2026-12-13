@@ -1,0 +1,57 @@
+# Build and Release
+
+## Prerequisites
+
+- Rust stable, MSRV 1.85, edition 2024.
+- Windows: MSVC target `x86_64-pc-windows-msvc`.
+- Linux cross build: target `x86_64-pc-windows-gnu` and the `mingw-w64-gcc` package.
+
+## Build
+
+Windows:
+
+```powershell
+cargo build --release
+```
+
+Linux:
+
+```bash
+cargo build --release --target x86_64-pc-windows-gnu
+```
+
+Release builds use the `windows` subsystem and have no console. Debug builds keep the console for logs.
+
+## Resources (build.rs)
+
+- `winres` embeds the icon `gosleep.ico` as resource 101.
+- The manifest enables Common Controls v6 (for TaskDialog) and PerMonitorV2 DPI awareness.
+- Version fields: CompanyName "Jumas Labs", ProductName "gosleep", version from `Cargo.toml`.
+- On a Linux host, `build.rs` uses `x86_64-w64-mingw32-windres` and `-ar`.
+- For GNU targets, `build.rs` passes `resource.o` to the linker. Without it, GNU ld drops the resources.
+
+## Checks
+
+| Check | Command |
+|-------|---------|
+| Format | `cargo fmt --all -- --check` |
+| Lint | `cargo clippy --all-targets -- -D warnings` |
+
+On Linux, add `--target x86_64-pc-windows-gnu` to clippy.
+
+`.pre-commit-config.yaml` runs both checks and validates Conventional Commits:
+
+```bash
+pre-commit install -t pre-commit -t commit-msg
+```
+
+## CI
+
+`.github/workflows/ci.yml` runs format, lint, and release build checks on `windows-latest` for pushes and pull requests to `main`.
+
+## Release
+
+1. Push a tag `vX.Y.Z`.
+2. `.github/workflows/release.yml` creates a GitHub release.
+3. It sets the `Cargo.toml` version from the tag.
+4. It builds `x86_64-pc-windows-msvc` and uploads `gosleep-x86_64-pc-windows-msvc.zip`.

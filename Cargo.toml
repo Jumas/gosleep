@@ -1,0 +1,38 @@
+[package]
+name = "gosleep"
+version = "0.1.0"
+edition = "2024"
+description = "Remote bedtime screen lock for Windows"
+license = "MIT"
+publish = false
+rust-version = "1.85"
+build = "build.rs"
+
+[build-dependencies]
+winres = "0.1"
+
+[dependencies]
+log = "0.4"
+env_logger = "0.11"
+tiny_http = "0.12"
+getrandom = "0.3"
+
+[target.'cfg(target_os = "windows")'.dependencies]
+windows-sys = { version = "0.59", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_Security",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Registry",
+    "Win32_System_Threading",
+    "Win32_UI_Controls",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"

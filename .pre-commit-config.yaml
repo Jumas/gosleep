@@ -1,0 +1,41 @@
+# pre-commit configuration for gosleep.
+# Install the tool:   uv tool install pre-commit
+# Enable hooks:       pre-commit install -t pre-commit -t commit-msg
+# Run manually:       pre-commit run --all-files
+#
+# Requires the rustfmt and clippy components:
+#   rustup component add rustfmt clippy
+# On Linux, clippy checks the Windows GNU target:
+#   rustup target add x86_64-pc-windows-gnu   (and install mingw-w64-gcc)
+
+repos:
+  - repo: local
+    hooks:
+      - id: cargo-fmt
+        name: cargo fmt --check
+        entry: cargo fmt --all -- --check
+        language: system
+        types: [rust]
+        pass_filenames: false
+
+      - id: cargo-clippy
+        name: cargo clippy
+        # gosleep builds only for Windows, so a Linux host checks the GNU target.
+        entry: >-
+          bash -c 'if [ "$OS" = "Windows_NT" ]; then
+          cargo clippy --all-targets -- -D warnings;
+          else
+          cargo clippy --all-targets --target x86_64-pc-windows-gnu -- -D warnings;
+          fi'
+        language: system
+        files: '(\.rs|Cargo\.toml|Cargo\.lock|build\.rs)$'
+        pass_filenames: false
+
+  - repo: https://github.com/compilerla/conventional-pre-commit
+    rev: v3.4.0
+    hooks:
+      - id: conventional-pre-commit
+        # Validates the commit message against Conventional Commits
+        # (requires a prefix like feat:, fix:, docs:, refactor:, chore:, ...).
+        # Runs at the commit-msg stage.
+        stages: [commit-msg]
