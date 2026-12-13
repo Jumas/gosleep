@@ -1,8 +1,10 @@
 # gosleep
 
-gosleep is a Windows tray utility that locks the screen at bedtime on a command from the local network.
+Lock your child's computer at bedtime, right from your phone.
 
-A parent opens the web interface from a phone or a laptop. The lock screen shows "Go to sleep" in the center of every monitor. The parent can change this text and its colors.
+gosleep runs in the background on the child's computer. A parent opens its web interface from a phone or a laptop on the home network. The lock screen shows "Go to sleep" in the center of every monitor. The parent can change this text and its colors.
+
+Platform: Windows.
 
 ## Features
 
