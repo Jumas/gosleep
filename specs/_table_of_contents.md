@@ -43,7 +43,7 @@
 - **concerns**: build, cross build, mingw, winres, icon, manifest, DPI,
   version resource, clippy, rustfmt, pre-commit, CI, GitHub Actions, release, tag,
   cargo-deny, deny.toml, advisories, licenses, Dependabot, CodeQL, code scanning,
-  secret scanning
+  secret scanning, SonarQube Cloud, Sonar
 - **depends_on**: none
 
 ---

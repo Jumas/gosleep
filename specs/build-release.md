@@ -72,6 +72,17 @@ pre-commit install -t pre-commit -t commit-msg
 
 Results go to the Security tab. Secret scanning and push protection are enabled in the repository settings.
 
+## SonarQube Cloud
+
+`.github/workflows/sonar.yml` runs on pushes and pull requests to `main`, on `windows-latest`.
+
+1. It writes a Clippy JSON report to `clippy-report.json`.
+2. `SonarSource/sonarqube-scan-action` uploads the analysis with the report.
+
+- `sonar-project.properties` sets the organization `jumas` and the project `Jumas_gosleep`.
+- The token is the repository secret `SONAR_TOKEN`. Without it, the scan step is skipped.
+- Automatic Analysis must stay off in the Sonar project. Otherwise the CI scan fails.
+
 ## Dependency Updates
 
 `.github/dependabot.yml` opens monthly update pull requests:
