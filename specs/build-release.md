@@ -101,6 +101,13 @@ Enable Dependabot alerts and security updates in the repository settings.
 ## Release
 
 1. Push a tag `vX.Y.Z`.
-2. `.github/workflows/release.yml` creates a GitHub release.
-3. It sets the `Cargo.toml` version from the tag.
-4. It builds `x86_64-pc-windows-msvc` and uploads `gosleep-x86_64-pc-windows-msvc.zip`.
+2. `.github/workflows/release.yml` generates the release notes with git-cliff and `cliff.toml`.
+3. It creates a GitHub release with these notes.
+4. It sets the `Cargo.toml` version from the tag.
+5. It builds `x86_64-pc-windows-msvc` and uploads `gosleep-x86_64-pc-windows-msvc.zip`.
+
+Release notes:
+
+- They list the Conventional Commits since the previous tag, grouped by type (Features, Bug Fixes, ...).
+- Commits without a Conventional Commits prefix are left out.
+- A "Full Changelog" link compares the tag with the previous one.
