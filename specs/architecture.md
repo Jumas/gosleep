@@ -27,13 +27,14 @@ A 500 ms `WM_TIMER` also calls `sync()`. It turns an expired timer into a lock a
 
 ## Startup Order
 
-1. Acquire the mutex `Local\gosleep_single_instance`. Exit if another instance holds it.
-2. Load or create the token. Exit with an error box if `getrandom` fails. Read the port.
-3. Load the state from the registry.
-4. Create the controller window and the tray icon. Apply the state.
-5. Start the web server. Show an error box if the port is busy.
-6. If the screen is not locked: show the autostart prompt and, on first run, the access dialog.
-7. Run the message loop until `WM_QUIT`.
+1. With `--port N`: save the port. Exit with an error box if the value is invalid.
+2. Acquire the mutex `Local\gosleep_single_instance`. Exit if another instance holds it.
+3. Load or create the token. Exit with an error box if `getrandom` fails. Read the port.
+4. Load the state from the registry.
+5. Create the controller window and the tray icon. Apply the state.
+6. Start the web server. If the port is busy, show an error box with a `--port` hint.
+7. If the screen is not locked: show the autostart prompt. On first run or after `--port`, show the access dialog.
+8. Run the message loop until `WM_QUIT`.
 
 ## State
 

@@ -30,6 +30,6 @@ Closing the dialog with Esc or X counts as "don't ask again".
 ## Access Dialog
 
 - A MessageBox with the address, the token, and a link with `#t=<token>`.
-- Shown on first run (when the token is created) and when started with `--show-access`.
+- Shown on first run (when the token is created), after `--port N`, and with `--show-access`.
 - MessageBox text can be copied with Ctrl+C.
 - Skipped while the screen is locked, because input is blocked.

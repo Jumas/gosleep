@@ -69,13 +69,56 @@ fn show_access(address: &str, token: &str) {
     );
 }
 
+/// Reads `--port N`. None means the flag is absent.
+fn port_arg() -> Option<Result<u16, String>> {
+    let mut args = std::env::args().skip(1);
+    while let Some(arg) = args.next() {
+        if arg == "--port" {
+            let value = args.next().unwrap_or_default();
+            return Some(value.parse::<u16>().map_err(|_| {
+                format!(
+                    "Invalid port \"{value}\". Use a number from 1 to 65535, \
+                     or 0 for the default port {}.",
+                    settings::DEFAULT_PORT
+                )
+            }));
+        }
+    }
+    None
+}
+
 fn main() {
     env_logger::Builder::from_env(env_logger::Env::default().default_filter_or("info"))
         .format_timestamp_millis()
         .init();
 
+    let port_changed = match port_arg() {
+        None => false,
+        Some(Ok(port)) => {
+            if !settings::write_port(port) {
+                message_box("Cannot save the port.", MB_OK | MB_ICONERROR);
+                return;
+            }
+            true
+        }
+        Some(Err(e)) => {
+            message_box(&e, MB_OK | MB_ICONERROR);
+            return;
+        }
+    };
+
     let Some(_instance) = acquire_single_instance() else {
         log::info!("Another instance is already running, exiting.");
+        // The running instance keeps its port: a restart from here could end a lock.
+        if port_changed {
+            message_box(
+                &format!(
+                    "Port {} is saved. Restart gosleep to use it.",
+                    settings::port()
+                ),
+                MB_OK | MB_ICONINFORMATION,
+            );
+        }
         return;
     };
 
@@ -104,7 +147,7 @@ fn main() {
     if let Err(e) = web::spawn(port, token.clone()) {
         log::error!("Cannot listen on port {}: {}", port, e);
         message_box(
-            &format!("Cannot open port {port}: {e}"),
+            &format!("Cannot open port {port}: {e}\n\nChoose another port: gosleep.exe --port N"),
             MB_OK | MB_ICONERROR,
         );
     }
@@ -113,7 +156,7 @@ fn main() {
     // A dialog would sit under the lock screen with input blocked.
     if !state::tick().locked {
         autostart::maybe_prompt();
-        if token_created || std::env::args().any(|a| a == "--show-access") {
+        if token_created || port_changed || std::env::args().any(|a| a == "--show-access") {
             show_access(&address, &token);
         }
     }

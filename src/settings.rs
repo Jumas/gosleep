@@ -20,7 +20,7 @@ const MESSAGE_VALUE: &str = "Message";
 const TEXT_COLOR_VALUE: &str = "TextColor";
 const BACKGROUND_COLOR_VALUE: &str = "BackgroundColor";
 
-pub const DEFAULT_PORT: u16 = 8765;
+pub const DEFAULT_PORT: u16 = 7533;
 
 pub fn wide(s: &str) -> Vec<u16> {
     s.encode_utf16().chain(std::iter::once(0)).collect()
@@ -43,6 +43,16 @@ pub fn port() -> u16 {
         .and_then(|p| u16::try_from(p).ok())
         .filter(|&p| p != 0)
         .unwrap_or(DEFAULT_PORT)
+}
+
+/// Port 0 restores the default: `port()` ignores it.
+pub fn write_port(port: u16) -> bool {
+    write_value(
+        SETTINGS_KEY,
+        PORT_VALUE,
+        REG_DWORD,
+        &u32::from(port).to_ne_bytes(),
+    )
 }
 
 pub fn read_locked() -> bool {

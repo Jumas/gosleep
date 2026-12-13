@@ -29,7 +29,7 @@ pub fn spawn(port: u16, token: String) -> Result<(), String> {
     Ok(())
 }
 
-/// The LAN address the parent opens, for example `http://192.168.1.20:8765/`.
+/// The LAN address the parent opens, for example `http://192.168.1.20:7533/`.
 pub fn lan_address(port: u16) -> String {
     // connect() on UDP only selects the route; it sends no packets.
     let ip = std::net::UdpSocket::bind("0.0.0.0:0")

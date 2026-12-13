@@ -28,6 +28,17 @@ Show the access dialog again:
 gosleep.exe --show-access
 ```
 
+## Change the Port
+
+The default port is 7533. Another app can already use it.
+
+1. Run `gosleep.exe --port 8080` (any free port from 1 to 65535).
+2. If gosleep is already running, stop it with "Quit" in the web interface. Then start it again.
+3. Copy the new link from the access dialog.
+4. Open the new link on your phone once. The browser keeps the token per address and port.
+
+`--port 0` restores the default port. The Windows Firewall rule needs no change.
+
 ## Web API
 
 All `/api/*` requests need `Authorization: Bearer <token>`.
@@ -50,7 +61,7 @@ The registry key `HKCU\Software\gosleep` holds the settings and the state.
 | Value | Type | Meaning |
 | --- | --- | --- |
 | `Token` | REG_SZ | Access token, created on first run |
-| `Port` | REG_DWORD | HTTP port, default 8765 |
+| `Port` | REG_DWORD | HTTP port, default 7533 |
 | `Locked` | REG_DWORD | 1 while the screen is locked |
 | `Deadline` | REG_QWORD | Unix time when the timer ends, 0 if none |
 | `AutostartNeverAsk` | REG_DWORD | 1 suppresses the autostart prompt |

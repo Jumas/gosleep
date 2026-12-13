@@ -4,7 +4,9 @@ Part of the gosleep spec set. See [architecture.md](architecture.md).
 
 ## Server
 
-- `tiny_http` on `0.0.0.0:<port>`. Default port 8765, override with `HKCU\Software\gosleep\Port`.
+- `tiny_http` on `0.0.0.0:<port>`. Default port 7533, override with `HKCU\Software\gosleep\Port`.
+- `--port N` saves `N` to `Port`. `0` restores the default. An invalid value shows an error box and exits.
+- A running instance keeps its port. A second start with `--port` saves the value, shows "Restart gosleep", and exits.
 - One thread, one request at a time.
 - The tray menu and the access dialog show the LAN address. A UDP `connect` to 8.8.8.8 picks it; no packet is sent.
 
@@ -66,6 +68,7 @@ Status response for every successful state route:
 - The favicon and the header logo are `icon.svg`, inlined as a `data:` URI.
 - So `GET /` stays the only public route.
 - The token is kept in `localStorage` under `gosleep-token`.
+- `localStorage` is per origin. After a port change, open the access link again.
 - A link `http://host:port/#t=TOKEN` saves the token and removes it from the address bar.
 - The token field accepts the bare token or the whole access link.
 - The page polls `/api/status` every second.
