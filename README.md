@@ -2,9 +2,20 @@
 
 Lock your child's computer at bedtime, right from your phone.
 
-gosleep runs in the background on the child's computer. A parent opens its web interface from a phone or a laptop on the home network. The lock screen shows "Go to sleep" in the center of every monitor. The parent can change this text and its colors.
+gosleep is a small, free parental control tool for screen time at night. It runs in the background on the child's computer. A parent opens its web interface from a phone or a laptop on the home network. The lock screen shows "Go to sleep" in the center of every monitor. The parent can change this text and its colors.
 
 Platform: Windows.
+
+<p align="center">
+  <img src="docs/lock-screen.png" alt="gosleep lock screen: white &quot;Go to sleep&quot; text on a black background" width="640">
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/web-dark.png">
+    <img src="docs/web-light.png" alt="gosleep web interface on a phone: status, lock timer, and lock screen text" width="320">
+  </picture>
+</p>
 
 ## Features
 
@@ -15,6 +26,11 @@ Platform: Windows.
 - **Custom colors.** The parent picks the text and background colors. The default is white on black.
 - **Extra time.** A new timer during a lock unlocks the screen and starts the countdown.
 - **Persistent state.** A reboot or a killed process does not end a lock or a timer.
+
+<p align="center">
+  <img src="docs/countdown.png" alt="Minecraft on the child's computer with the gosleep countdown 12:34 in the top-right corner" width="640"><br>
+  <sub>Game screenshot: <a href="https://commons.wikimedia.org/wiki/File:Minecraft_Beta_1.8.1_Gameplay_Screenshot.png">Minecraft Beta 1.8.1</a> by Xbox México, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, via Wikimedia Commons. Cropped, countdown and arrow added. gosleep is not affiliated with Mojang or Microsoft.</sub>
+</p>
 
 ## First Run
 
