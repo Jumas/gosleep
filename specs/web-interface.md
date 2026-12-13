@@ -12,6 +12,7 @@ Part of the gosleep spec set. See [architecture.md](architecture.md).
 
 - 16 random bytes from `getrandom`, stored as 32 hex characters in `HKCU\Software\gosleep\Token`.
 - Created on first run. It stays the same across restarts.
+- If `getrandom` fails, the app shows an error box and exits. It never uses a fallback token.
 - To issue a new token, delete the `Token` value and restart the app.
 - Compared in constant time. A failed check waits 500 ms before the 401 reply.
 

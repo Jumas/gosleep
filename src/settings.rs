@@ -27,17 +27,15 @@ pub fn wide(s: &str) -> Vec<u16> {
 }
 
 /// Returns the access token and true if this call created it.
-pub fn load_or_create_token() -> (String, bool) {
+pub fn load_or_create_token() -> Result<(String, bool), getrandom::Error> {
     if let Some(token) = read_string(SETTINGS_KEY, TOKEN_VALUE).filter(|t| !t.is_empty()) {
-        return (token, false);
+        return Ok((token, false));
     }
     let mut bytes = [0u8; 16];
-    if let Err(e) = getrandom::fill(&mut bytes) {
-        log::error!("Cannot generate a random token: {}", e);
-    }
+    getrandom::fill(&mut bytes)?;
     let token: String = bytes.iter().map(|b| format!("{:02x}", b)).collect();
     write_string(SETTINGS_KEY, TOKEN_VALUE, &token);
-    (token, true)
+    Ok((token, true))
 }
 
 pub fn port() -> u16 {

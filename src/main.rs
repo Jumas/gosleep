@@ -79,7 +79,18 @@ fn main() {
         return;
     };
 
-    let (token, token_created) = settings::load_or_create_token();
+    // An all-zero token would be public knowledge, so no fallback.
+    let (token, token_created) = match settings::load_or_create_token() {
+        Ok(t) => t,
+        Err(e) => {
+            log::error!("Cannot generate a random token: {}", e);
+            message_box(
+                &format!("Cannot generate an access token: {e}"),
+                MB_OK | MB_ICONERROR,
+            );
+            return;
+        }
+    };
     let port = settings::port();
     let address = web::lan_address(port);
     state::load();
