@@ -42,7 +42,8 @@
 - **purpose**: Build on Windows and Linux, resources, checks, CI, audits, releases.
 - **concerns**: build, cross build, mingw, winres, icon, manifest, DPI,
   version resource, clippy, rustfmt, pre-commit, CI, GitHub Actions, release, tag,
-  cargo-deny, deny.toml, advisories, licenses, Dependabot
+  cargo-deny, deny.toml, advisories, licenses, Dependabot, CodeQL, code scanning,
+  secret scanning
 - **depends_on**: none
 
 ---

@@ -61,6 +61,17 @@ pre-commit install -t pre-commit -t commit-msg
 - Licenses: MIT, Apache-2.0, Unicode-3.0, Unlicense.
 - Sources: crates.io only. Wildcard versions are not allowed.
 
+## Code Scanning
+
+`.github/workflows/codeql.yml` runs CodeQL with `build-mode: none`. It uses the same triggers as CI.
+
+| Language | Runner | Reason |
+|----------|--------|--------|
+| `rust` | `windows-latest` | `windows-sys` resolves only on Windows. |
+| `actions` | `ubuntu-latest` | Checks the workflow files. |
+
+Results go to the Security tab. Secret scanning and push protection are enabled in the repository settings.
+
 ## Dependency Updates
 
 `.github/dependabot.yml` opens monthly update pull requests:
